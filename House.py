@@ -5,14 +5,20 @@ st.markdown("### Click to access your schedule")
 
 
 if st.button("Open spring 2025 file"):
-    pdf_path = "Delaney_Carr_Schedule.png"  # Ensure the file name is correct and exists in the directory
+    png_path = "Delaney_Carr_Schedule.png"  # Ensure the file name is correct and exists in the directory
     
-    # Display the PDF in Streamlit
-    with open(pdf_path, "rb") as pdf_file:
-        st.download_button(
-            label="Download the schedule",
-            data=pdf_file,
-            file_name=pdf_path,
-            mime="application/pdf"
-        )
+  # Display the PNG in Streamlit
+with open(png_path, "rb") as png_file:
+    png_data = png_file.read()
+    
+    # Display the image
+    st.image(png_data, caption="Schedule", use_container_width=True)
+    
+    # Provide download button
+    st.download_button(
+        label="Download the schedule",
+        data=png_data,
+        file_name=png_path,
+        mime="image/png"
+    )
     st.markdown("### The file has been loaded. You can also download it above.")
